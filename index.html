@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudharsan U | Portfolio</title>
+    <style>
+        /* --- MODERN SLATE BLUE THEME --- */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-secondary: #8b5cf6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND: SLATE BLUE --- */
+        .geometric-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float-shape linear infinite;
+        }
+
+        .shape-1 { border-left: 20px solid transparent; border-right: 20px solid transparent; border-bottom: 35px solid #ffffff; width: 0; height: 0; }
+        .shape-2 { border-left: 25px solid transparent; border-right: 25px solid transparent; border-bottom: 43px solid #38bdf8; width: 0; height: 0; }
+        .shape-3 { width: 30px; height: 30px; border: 2px solid #ffffff; transform: rotate(45deg); background: transparent; }
+        .shape-4 { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-bottom: 26px solid #8b5cf6; }
+
+        @keyframes float-shape {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.15; }
+            80% { opacity: 0.15; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* Header */
+        header { text-align: center; padding: 20px 20px; margin-bottom: 20px; }
+        h1 { font-size: 2.2rem; margin-bottom: 5px; letter-spacing: 1px; text-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+        .subtitle { color: var(--accent); font-size: 1rem; font-weight: 500; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        .contact-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .contact-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .contact-links a:hover { color: var(--accent); }
+
+        /* General Card Style */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 8px;
+        }
+
+        /* Skills & Education */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .skill-category h3 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+        .skill-tags span { display: inline-block; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; margin: 2px; border: 1px solid rgba(255,255,255,0.1); }
+        .edu-block p { margin-bottom: 3px; font-size: 0.9rem; }
+        .edu-year { font-family: monospace; color: var(--accent); font-size: 0.85rem; }
+
+        /* --- About Me Styles --- */
+        .about-summary { list-style: none; padding: 0; }
+        .about-summary li {
+            position: relative;
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-height: 0; opacity: 0; overflow: hidden; margin-bottom: 0;
+            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.3s ease;
+        }
+        .about-summary li.visible { max-height: 100px; opacity: 1; margin-bottom: 8px; }
+        .about-summary li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); font-size: 1rem; line-height: 1.2; }
+
+        .read-more-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .read-more-btn:hover { background: var(--accent); color: var(--bg-color); }
+
+        /* --- PROJECT SHOWCASE DESIGN --- */
+        .projects-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 15px; }
+
+        .showcase-card {
+            background: rgba(30, 41, 59, 0.6);
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            border: 1px solid transparent;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1), filter 0.4s ease;
+            position: relative; 
+            cursor: pointer;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3)); 
+        }
+
+        .showcase-card:hover { 
+            transform: translateY(-5px); 
+            filter: drop-shadow(0 15px 30px rgba(56, 189, 248, 0.25));
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .showcase-card.pressed {
+            transform: scale(0.96);
+            filter: drop-shadow(0 5px 10px rgba(255, 255, 255, 0.2));
+        }
+
+        .project-header {
+            height: 100px;
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+        .project-header::before { content: "• • •"; position: absolute; top: 8px; left: 25px; color: rgba(255,255,255,0.2); font-size: 0.8rem; letter-spacing: 2px; }
+
+        .project-icon-svg {
+            width: 50px;
+            height: 50px;
+            fill: none;
+            stroke: var(--text-muted);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        .showcase-card:hover .project-icon-svg {
+            stroke: var(--accent);
+            filter: drop-shadow(0 0 8px var(--accent));
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        .project-body { padding: 1.2rem; }
+
+        .project-body h3 { font-size: 1.1rem; color: white; margin-bottom: 8px; }
+        .project-body p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; margin-bottom: 10px; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+        .tech-stack span { background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: linear-gradient(90deg, var(--accent), #6366f1);
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: opacity 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+        .project-link:hover { opacity: 0.9; }
+
+        /* --- CERTIFICATION STYLES --- */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+        .cert-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.3s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .cert-card:hover { border-color: var(--accent-secondary); background: rgba(30, 41, 59, 0.8); }
+
+        .cert-card.pressed {
+            transform: scale(0.96);
+            border-color: #ffffff;
+            background: rgba(30, 41, 59, 1);
+        }
+
+        .cert-provider { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        .cert-provider h3 { font-size: 1rem; color: white; }
+        .cert-list { list-style: none; }
+        .cert-list li { position: relative; padding-left: 18px; margin-bottom: 5px; color: var(--text-muted); font-size: 0.85rem; }
+        .cert-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-secondary); font-weight: bold; font-size: 0.8rem; }
+
+        /* --- FOOTER / THANK YOU SECTION --- */
+        .footer-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-title {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-text p {
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            color: #ef4444; /* Red heart */
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        .burst-flash {
+            position: absolute;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, rgba(56, 189, 248, 0.5) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 20;
+            animation: flash-pop 0.4s ease-out forwards;
+        }
+
+        @keyframes flash-pop {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        .burst-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            z-index: 15;
+            animation: ring-expand 0.6s ease-out forwards;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        @keyframes ring-expand {
+            0% { width: 0; height: 0; opacity: 1; border-width: 4px; }
+            100% { width: 150px; height: 150px; opacity: 0; border-width: 0px; margin-left: -75px; margin-top: -75px; }
+        }
+
+        .light-streak {
+            position: absolute;
+            width: 20px;
+            height: 4px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), rgba(56, 189, 248, 0));
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 12;
+            animation: streak-fly 0.5s linear forwards;
+            box-shadow: 0 0 5px #fff;
+        }
+
+        @keyframes streak-fly {
+            0% { transform: translate(0, 0) scaleX(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scaleX(2); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .projects-container, .cert-grid { grid-template-columns: 1fr; }
+            .footer-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background: Slate Blue -->
+    <div class="geometric-bg"></div>
+
+    <div class="container">
+        
+        <!-- Header with Logo -->
+        <header>
+            <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 15px;">
+                <circle cx="50" cy="50" r="48" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+                <path d="M65 30H40C34.4772 30 30 34.4772 30 40V40C30 45.5228 34.4772 50 40 50H60C65.5228 50 70 54.4772 70 60V60C70 65.5228 65.5228 70 60 70H35" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="30" cy="40" r="3" fill="#38bdf8"/>
+                <circle cx="70" cy="60" r="3" fill="#38bdf8"/>
+                <circle cx="65" cy="30" r="3" fill="#38bdf8"/>
+                <circle cx="35" cy="70" r="3" fill="#38bdf8"/>
+            </svg>
+
+            <h1>Sudharsan U</h1>
+            <div class="subtitle">IT Student & Developer</div>
+            
+            <div class="contact-links">
+                <a href="mailto:sudharsan9001@gmail.com">📧 Email</a>
+                <a href="tel:8825411672">📞 8825411672</a>
+                <a href="https://www.linkedin.com/in/sudharsan6" target="_blank">🔗 LinkedIn</a>
+                <a href="https://github.com/sudharsan2006-san" target="_blank">💻 GitHub</a>
+                <a href="https://www.hackerrank.com/profile/sudharsan9001" target="_blank">🏆 HackerRank</a>
+            </div>
+        </header>
+
+        <!-- About & Education -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            
+            <section class="card">
+                <h2>🚀 About Me</h2>
+                <ul class="about-summary">
+                    <li class="visible" id="point-1">B.Tech IT Student passionate about Software Development & Web Design.</li>
+                    <li id="point-2">Enjoys building websites, working on programming projects, and continuously improving technical skills.</li>
+                    <li id="point-3">Focused on developing communication skills. Enjoys playing cricket and online games like Free Fire in free time.</li>
+                </ul>
+                <button id="read-more-btn" class="read-more-btn" onclick="toggleAbout()">Read More</button>
+            </section>
+
+            <section class="card">
+                <h2>🎓 Education</h2>
+                <div class="edu-block">
+                    <h3 style="color:white; font-size: 1rem;">B.Tech Information Technology</h3>
+                    <p style="color: var(--text-muted);">SRM Easwari Engineering College, Chennai</p>
+                    <p class="edu-year">Second Year (2024 – 2028)</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Skills -->
+        <section class="card" style="margin-top: 20px;">
+            <h2>⚙️ Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span>C</span> <span>C++</span> <span>Java</span> <span>Python</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Dev</h3>
+                    <div class="skill-tags">
+                        <span>HTML</span> <span>CSS</span> <span>JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <div class="skill-tags">
+                        <span>MySQL</span> <span>VS Code</span> <span>Git</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section style="margin-top: 20px;">
+            <h2 style="border:none; color: var(--text-main); margin-bottom: 15px;">💼 Featured Projects</h2>
+            
+            <div class="projects-container">
+                
+                <!-- Project 1 -->
+                <div class="showcase-card" onclick="navigateTo('https://github.com/sudharsan2006-san/Student-coures-management')">
+                    <div class="project-header">
+                        <svg class="project-icon-svg" viewBox="0 0 24 24">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            <line x1="8" y1="6" x2="16" y2="6"/>
+                            <line x1="8" y1="10" x2="16" y2="10"/>
+                            <line x1="8" y1="14" x2="12" y2="14"/>
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>Student Course Management</h3>
+                        <p>Department-level course management system with constraint-based logic and reporting.</p>
+                        <div class="tech-stack">
+                            <span>Constraint-based Registration</span>
+                            <span>Admin Login</span>
+                            <span>Staff Allocation</span>
+                            <span>Reports</span>
+                        </div>
+                        <div class="project-link" onclick="event.stopPropagation()">
+                            <a href="https://github.com/sudharsan2006-san/Student-coures-management" target="_blank" style="text-decoration:none; color:inherit;">View Code →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="showcase-card" onclick="navigateTo('https://github.com/sudharsan2006-san/hostel-management')">
+                    <div class="project-header">
+                        <svg class="project-icon-svg" viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                            <line x1="8" y1="6" x2="8" y2="6.01"/>
+                            <line x1="16" y1="6" x2="16" y2="6.01"/>
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>Hostel Management System</h3>
+                        <p>Efficient room allocation system demonstrating Object-Oriented Programming concepts.</p>
+                        <div class="tech-stack">
+                            <span>Room Allocation</span>
+                            <span>OOP Concepts</span>
+                            <span>Occupancy Status</span>
+                        </div>
+                        <div class="project-link" onclick="event.stopPropagation()">
+                            <a href="https://github.com/sudharsan2006-san/hostel-management" target="_blank" style="text-decoration:none; color:inherit;">View Code →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="showcase-card" onclick="navigateTo('https://github.com/sudharsan2006-san/Inventory-management-system')">
+                    <div class="project-header">
+                        <svg class="project-icon-svg" viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>Inventory Management</h3>
+                        <p>Menu-driven bike inventory system with structured data handling.</p>
+                        <div class="tech-stack">
+                            <span>CRUD Operations</span>
+                            <span>Menu Driven</span>
+                            <span>Data Management</span>
+                        </div>
+                        <div class="project-link" onclick="event.stopPropagation()">
+                            <a href="https://github.com/sudharsan2006-san/Inventory-management-system" target="_blank" style="text-decoration:none; color:inherit;">View Code →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section style="margin-top: 30px;">
+            <h2 style="border:none; color: var(--text-main); margin-bottom: 15px;">📜 Certifications</h2>
+            
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-provider">
+                        <span style="font-size: 1.2rem;">🌐</span>
+                        <h3>Cisco</h3>
+                    </div>
+                    <ul class="cert-list">
+                        <li>Networking Basics</li>
+                        <li>Introduction to Modern AI</li>
+                        <li>Security and Connectivity Support</li>
+                        <li>Computer Hardware Basics</li>
+                        <li>Python Essentials 1 & 2</li>
+                    </ul>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-provider">
+                        <span style="font-size: 1.2rem;">💻</span>
+                        <h3>Infyspringboard</h3>
+                    </div>
+                    <ul class="cert-list">
+                        <li>Learn Programming with Java - An Interactive Way</li>
+                    </ul>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-provider">
+                        <span style="font-size: 1.2rem;">🍃</span>
+                        <h3>MongoDB</h3>
+                    </div>
+                    <ul class="cert-list">
+                        <li>MongoDB Basics for Students</li>
+                        <li>Relational to Document Model</li>
+                        <li>CRUD Operation</li>
+                        <li>RAG With MongoDB</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Thank You Footer -->
+        <footer class="footer-section">
+            <div class="footer-content">
+                <h2 class="footer-title">Thank You <span class="heart">❤</span></h2>
+                <div class="footer-text">
+                    <p>Thank you for taking the time to explore my website.</p>
+                    <p>I truly appreciate your visit and support.</p>
+                    <p>I hope my work and projects inspired you.</p>
+                    <p style="color: var(--accent); font-weight: 600;">Stay connected and visit again soon!</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let isAboutExpanded = false;
+
+        function toggleAbout() {
+            var btn = document.getElementById("read-more-btn");
+            var point2 = document.getElementById("point-2");
+            var point3 = document.getElementById("point-3");
+
+            if (!isAboutExpanded) {
+                point2.classList.add("visible");
+                point3.classList.add("visible");
+                btn.innerHTML = "Read Less";
+                isAboutExpanded = true;
+            } else {
+                point2.classList.remove("visible");
+                point3.classList.remove("visible");
+                btn.innerHTML = "Read More";
+                isAboutExpanded = false;
+            }
+        }
+
+        function navigateTo(url) {
+            window.open(url, '_blank');
+        }
+
+        // Background Shapes Generator
+        const bgContainer = document.querySelector('.geometric-bg');
+        const shapeTypes = ['shape-1', 'shape-2', 'shape-3', 'shape-4'];
+
+        for(let i=0; i<20; i++) {
+            const shape = document.createElement('div');
+            shape.classList.add('shape');
+            shape.classList.add(shapeTypes[Math.floor(Math.random() * shapeTypes.length)]);
+            shape.style.left = Math.random() * 100 + '%';
+            shape.style.animationDuration = (Math.random() * 20 + 10) + 's';
+            shape.style.animationDelay = (Math.random() * 10) + 's';
+            bgContainer.appendChild(shape);
+        }
+
+        // Click Animations
+        const clickElements = document.querySelectorAll('.showcase-card, .project-link, .cert-card');
+
+        clickElements.forEach(elem => {
+            elem.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const flash = document.createElement('div');
+                flash.classList.add('burst-flash');
+                flash.style.left = x + 'px';
+                flash.style.top = y + 'px';
+                flash.style.marginLeft = '-10px';
+                flash.style.marginTop = '-10px';
+                this.appendChild(flash);
+                setTimeout(() => flash.remove(), 400);
+
+                for(let i=0; i<2; i++) {
+                    const ring = document.createElement('div');
+                    ring.classList.add('burst-ring');
+                    ring.style.left = x + 'px';
+                    ring.style.top = y + 'px';
+                    ring.style.animationDelay = (i * 0.1) + 's';
+                    this.appendChild(ring);
+                    setTimeout(() => ring.remove(), 600);
+                }
+
+                for (let i = 0; i < 12; i++) {
+                    const streak = document.createElement('div');
+                    streak.classList.add('light-streak');
+                    streak.style.left = x + 'px';
+                    streak.style.top = y + 'px';
+
+                    const angle = (Math.PI * 2 / 12) * i;
+                    const distance = 60 + Math.random() * 40;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+
+                    streak.style.setProperty('--tx', tx + 'px');
+                    streak.style.setProperty('--ty', ty + 'px');
+
+                    const rotation = Math.atan2(ty, tx) * (180 / Math.PI);
+                    streak.style.transform = `rotate(${rotation}deg)`;
+
+                    this.appendChild(streak);
+                    setTimeout(() => streak.remove(), 500);
+                }
+            });
+
+            if(elem.classList.contains('showcase-card') || elem.classList.contains('cert-card')) {
+                elem.addEventListener('mousedown', function() {
+                    this.classList.add('pressed');
+                });
+
+                elem.addEventListener('mouseup', function() {
+                    this.classList.remove('pressed');
+                });
+
+                elem.addEventListener('mouseleave', function() {
+                    this.classList.remove('pressed');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
